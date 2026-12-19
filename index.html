@@ -111,7 +111,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":96326476,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":75745968,"index.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -215,98 +215,6 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	
-<!-- RIW_LOADING_B1: transición visual de prueba -->
-<style>
-#riw-loading-b1 {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #070e16;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    transition: opacity .45s ease;
-    pointer-events: none;
-}
-#riw-loading-b1 img {
-    width: min(65vw, 520px);
-    max-height: 65vh;
-    object-fit: contain;
-}
-#riw-loading-b1 p {
-    color: #d7eff3;
-    font: 16px sans-serif;
-    letter-spacing: .04em;
-}
-</style>
-<div id="riw-loading-b1">
-    
-<div id="riw-brand-b2">
-  <img src="index.png" alt="RIW">
-</div>
-<video id="riw-video-b2" muted playsinline preload="auto"
-       style="display:none;width:min(85vw,800px);max-height:70vh">
-  <source src="media/rinosaur_logo_intro.mp4" type="video/mp4">
-</video>
-
-    <p>Preparando el tablero...</p>
-</div>
-<script>
-(() => {
-    const cover = document.getElementById("riw-loading-b1");
-    const canvas = document.getElementById("canvas");
-    let readyFrames = 0;
-    const started = performance.now();
-
-    function check() {
-        const visible = canvas && canvas.width > 0 && canvas.height > 0;
-        if (visible && performance.now() - started > 6500) {
-            readyFrames++;
-        }
-        if (readyFrames >= 3) {
-            cover.style.opacity = "0";
-            setTimeout(() => cover.remove(), 500);
-            return;
-        }
-        requestAnimationFrame(check);
-    }
-    requestAnimationFrame(check);
-})();
-</script>
-
-
-<script>
-/* RIW_VIDEO_B2 */
-(() => {
-  const brand = document.getElementById("riw-brand-b2");
-  const video = document.getElementById("riw-video-b2");
-  const cover = document.getElementById("riw-loading-b1");
-  if (!brand || !video || !cover) return;
-
-  // Presentar primero RIW y después el vídeo aprobado.
-  setTimeout(() => {
-    if (!cover.isConnected) return;
-    brand.style.display = "none";
-    video.style.display = "block";
-    
-  /* RIW_VIDEO_B3: conservar el último fotograma */
-  video.addEventListener("ended", () => {
-    video.pause();
-    if (Number.isFinite(video.duration) && video.duration > 0.1) {
-      video.currentTime = video.duration - 0.05;
-    }
-  });
-
-    video.play().catch(() => {
-      video.style.display = "none";
-      brand.style.display = "block";
-    });
-  }, 1200);
-})();
-</script>
-
-</body>
+	</body>
 </html>
 
